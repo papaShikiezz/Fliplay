@@ -1,0 +1,8 @@
+name: FlipPlay API - Local
+values:
+  - key: base_url
+    value: 'http://127.0.0.1:8000/api'
+  - key: user_id
+    value: '1'
+  - key: media_id
+    value: '1'

@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{base_url}}/media?per_page=5"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  per_page: "5"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      pm.test('Response berisi array data dan meta pagination', function () {
+        pm.expect(json.data).to.be.an('array');
+        pm.expect(json.meta).to.have.property('total');
+      });
+    language: text/javascript
+order: 1000

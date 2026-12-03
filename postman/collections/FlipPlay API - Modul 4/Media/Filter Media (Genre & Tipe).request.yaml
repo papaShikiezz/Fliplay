@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{base_url}}/media?genre=Drama&type=anime&sort=-score"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  genre: Drama
+  type: anime
+  sort: -score
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      pm.test('Semua hasil bertipe anime dan memiliki genre Drama', function () {
+        json.data.forEach(function (media) {
+          pm.expect(media.type).to.eql('anime');
+          pm.expect(media.genres).to.include('Drama');
+        });
+      });
+    language: text/javascript
+order: 3000

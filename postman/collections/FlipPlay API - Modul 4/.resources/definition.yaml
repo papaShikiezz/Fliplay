@@ -1,0 +1,8 @@
+$kind: collection
+description: Koleksi pengujian REST API FlipPlay (Laravel 12). Jalankan folder Media terlebih dahulu agar variabel created_media_id terisi, lalu folder Koleksi (Custom Action).
+variables:
+  base_url: http://127.0.0.1:8000/api
+  user_id: "1"
+  media_id: "1"
+  created_media_id: ""
+  created_media_title: ""

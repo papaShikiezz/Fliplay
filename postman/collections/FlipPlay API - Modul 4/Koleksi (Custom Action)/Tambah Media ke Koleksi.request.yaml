@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{base_url}}/users/{{user_id}}/collection"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "media_id": {{created_media_id}},
+      "status": "watching",
+      "progress": 3,
+      "rating": 8
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201', function () { pm.response.to.have.status(201); });
+      const json = pm.response.json();
+      pm.test('Status watching dan progres 3', function () {
+        pm.expect(json.data.status).to.eql('watching');
+        pm.expect(json.data.progress).to.eql(3);
+      });
+    language: text/javascript
+order: 1000

@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{base_url}}/media?search=frieren"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  search: frieren
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      pm.test('Hasil pencarian berisi Frieren', function () {
+        pm.expect(json.data.length).to.be.above(0);
+        pm.expect(json.data[0].title.toLowerCase()).to.include('frieren');
+      });
+    language: text/javascript
+order: 2000

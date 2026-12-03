@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{base_url}}/users/{{user_id}}/collection/{{created_media_id}}"
+method: PATCH
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "progress": 12
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      pm.test('Progres penuh membuat status completed', function () {
+        pm.expect(json.data.progress).to.eql(12);
+        pm.expect(json.data.status).to.eql('completed');
+      });
+    language: text/javascript
+order: 3000

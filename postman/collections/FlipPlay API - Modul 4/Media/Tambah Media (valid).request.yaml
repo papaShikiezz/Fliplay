@@ -1,0 +1,32 @@
+$kind: http-request
+url: "{{base_url}}/media"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Postman Media {{$timestamp}}",
+      "type": "anime",
+      "genres": ["Action", "Fantasy"],
+      "score": 8.5,
+      "release_year": 2024,
+      "synopsis": "Media uji coba dari Postman.",
+      "episodes": 12,
+      "episode_duration": 24
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201', function () { pm.response.to.have.status(201); });
+      const json = pm.response.json();
+      pm.collectionVariables.set('created_media_id', json.data.id);
+      pm.collectionVariables.set('created_media_title', json.data.title);
+      pm.test('Data media baru tersimpan', function () {
+        pm.expect(json.data.id).to.be.a('number');
+        pm.expect(json.data.title).to.include('Postman Media');
+      });
+    language: text/javascript
+order: 5000

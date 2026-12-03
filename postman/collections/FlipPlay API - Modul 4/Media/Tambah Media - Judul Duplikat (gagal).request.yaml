@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{base_url}}/media"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Sousou no Frieren",
+      "type": "anime",
+      "genres": ["Drama"],
+      "score": 9.0,
+      "release_year": 2023,
+      "synopsis": "Judul duplikat untuk menguji validasi unique.",
+      "episodes": 28
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 422', function () { pm.response.to.have.status(422); });
+      pm.test('Error unique pada field title', function () {
+        pm.expect(pm.response.json().errors).to.have.property('title');
+      });
+    language: text/javascript
+order: 7000

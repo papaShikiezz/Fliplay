@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{base_url}}/media/{{created_media_id}}"
+method: PATCH
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "score": 9.5,
+      "synopsis": "Media uji coba yang sudah diperbarui lewat PATCH."
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      pm.test('Skor berhasil diperbarui', function () {
+        pm.expect(json.data.score).to.eql(9.5);
+      });
+    language: text/javascript
+order: 8000

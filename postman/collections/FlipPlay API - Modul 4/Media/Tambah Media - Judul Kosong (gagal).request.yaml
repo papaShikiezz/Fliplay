@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{base_url}}/media"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "",
+      "type": "anime",
+      "genres": ["Action"],
+      "score": 8.0,
+      "release_year": 2024,
+      "synopsis": "Judul kosong untuk menguji validasi.",
+      "episodes": 12
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 422', function () { pm.response.to.have.status(422); });
+      pm.test('Error pada field title', function () {
+        pm.expect(pm.response.json().errors).to.have.property('title');
+      });
+    language: text/javascript
+order: 6000

@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{base_url}}/media/99999"
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 404', function () { pm.response.to.have.status(404); });
+      pm.test('Response JSON memiliki message', function () {
+        pm.expect(pm.response.json()).to.have.property('message');
+      });
+    language: text/javascript
+order: 1000

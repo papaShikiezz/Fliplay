@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{base_url}}/users/{{user_id}}/collection"
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      pm.test('Response memuat items dan statistics', function () {
+        pm.expect(json.data).to.have.property('items');
+        pm.expect(json.data).to.have.property('statistics');
+      });
+    language: text/javascript
+order: 3000
